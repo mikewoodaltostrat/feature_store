@@ -1,0 +1,20 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'us-central1-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO_NAME}/dataflow-flex-template:latest', '-f', 'dataflow/Dockerfile', '.']
+  id: 'build-image'
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'us-central1-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO_NAME}/dataflow-flex-template:latest']
+  id: 'push-image'
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bash'
+  args:
+    - '-c'
+    - 'gcloud dataflow flex-template build gs://${_GCS_BUCKET_NAME}/dataflow-templates/flex/vfs-feature-sync-template-v2.json --image-gcr-path=us-central1-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO_NAME}/dataflow-flex-template:latest --metadata-file=dataflow/flex_template_metadata.json --sdk-language=PYTHON --py-path=dataflow/ --flex-template-base-image=gcr.io/dataflow-templates-base/python311-template-launcher-base --env=FLEX_TEMPLATE_PYTHON_PY_FILE=/app/dataflow/main.py --temp-location=gs://${_GCS_BUCKET_NAME}/tmp --project=${PROJECT_ID}'
+  id: 'build-flex-template-spec'
+images:
+- 'us-central1-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO_NAME}/dataflow-flex-template:latest'
+substitutions:
+  _AR_REPO_NAME: "vfs-dataflow-images" # This should match the artifact_registry_repo_name variable
+  _GCS_BUCKET_NAME: "ck-vfs-dataflow-templates" # This should match the gcs_bucket_name variable
+  # _AR_HOSTNAME will be derived from the region and format
+  # _FLEX_TEMPLATE_NAME: "vfs-feature-sync-template" # Not directly used in gcloud command, full path is

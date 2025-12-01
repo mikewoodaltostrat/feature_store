@@ -1,0 +1,58 @@
+[
+  {
+    "name": "entity_id",
+    "mode": "NULLABLE",
+    "type": "STRING",
+    "description": "Unique identifier for user (non PII)",
+    "fields": []
+  },
+  {
+    "name": "runner",
+    "mode": "REQUIRED",
+    "type": "BOOLEAN",
+    "description": "Is the user a runner?",
+    "fields": []
+  },
+  {
+    "name": "cyclist",
+    "mode": "REQUIRED",
+    "type": "BOOLEAN",
+    "description": "Is the user a cyclist?",
+    "fields": []
+  },
+  {
+    "name": "swimmer",
+    "mode": "REQUIRED",
+    "type": "BOOLEAN",
+    "description": "Is the user a swimmer?",
+    "fields": []
+  },
+  {
+    "name": "weight",
+    "mode": "REQUIRED",
+    "type": "FLOAT",
+    "description": "Users weight in KG",
+    "fields": []
+  },
+  {
+    "name": "height",
+    "mode": "REQUIRED",
+    "type": "FLOAT",
+    "description": "Users height in CM",
+    "fields": []
+  },
+  {
+    "name": "premium",
+    "mode": "REQUIRED",
+    "type": "BOOLEAN",
+    "description": "Is the user a paid member?",
+    "fields": []
+  },
+  {
+    "name": "feature_timestamp",
+    "mode": "NULLABLE",
+    "type": "TIMESTAMP",
+    "description": "Time of last change to values on this row",
+    "fields": []
+  }
+]

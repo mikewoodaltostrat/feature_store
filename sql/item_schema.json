@@ -1,0 +1,79 @@
+[
+  {
+    "name": "entity_id",
+    "mode": "NULLABLE",
+    "type": "STRING",
+    "description": "Key used by VFS to retrieve items",
+    "fields": []
+  },
+  {
+    "name": "runner",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item apply to runners true/false",
+    "fields": []
+  },
+  {
+    "name": "cyclist",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item apply to cyclists true/false",
+    "fields": []
+  },
+  {
+    "name": "swimmer",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item apply to swimmers?",
+    "fields": []
+  },
+  {
+    "name": "requires_garmin",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item require Garmin Device?",
+    "fields": []
+  },
+  {
+    "name": "requires_heartrate",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item require heart rate data?",
+    "fields": []
+  },
+  {
+    "name": "requires_power_meter",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item require power data?",
+    "fields": []
+  },
+  {
+    "name": "premium",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Is the item only for premium members (those who pay)",
+    "fields": []
+  },
+  {
+    "name": "activity_type_mtb",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item apply to MTB type activities",
+    "fields": []
+  },
+  {
+    "name": "activity_type_gravel",
+    "mode": "NULLABLE",
+    "type": "BOOLEAN",
+    "description": "Does the item apply to Gravel activities",
+    "fields": []
+  },
+  {
+    "name": "feature_timestamp",
+    "mode": "NULLABLE",
+    "type": "TIMESTAMP",
+    "description": "Let's Feature Store know when data has been updated and allows it to examine changes over time",
+    "fields": []
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "name": "VFS Feature Sync Template",
+  "description": "Dataflow Flex Template to sync features from Pub/Sub to Bigtable.",
+  "parameters": [
+
+    {
+      "name": "input_subscription",
+      "label": "Input Pub/Sub Subscription",
+      "helpText": "The Pub/Sub subscription to read messages from (e.g., projects/PROJECT_ID/subscriptions/SUBSCRIPTION_ID).",
+      "is Required": true,
+      "regex": "^projects\\/[^\\n\\r\\/]+\/subscriptions\\/[^\\n\\r\\/]+$"
+    },
+    {
+      "name": "output_bigtable_instance",
+      "label": "Output Bigtable Instance ID",
+      "helpText": "The Bigtable instance ID to write features to.",
+      "is Required": true
+    },
+    {
+      "name": "output_bigtable_table",
+      "label": "Output Bigtable Table ID",
+      "helpText": "The Bigtable table ID to write features to.",
+      "is Required": true
+    },
+    {
+      "name": "pipeline_type",
+      "label": "Pipeline Type",
+      "helpText": "Specify which pipeline to run: 'item' or 'member'.",
+      "is Required": true,
+      "regex": "^(item|member)$"
+    }
+  ],
+  "runtimeMetadata": {
+    "sdkInfo": {
+      "language": "PYTHON"
+    }
+  }
+}
